@@ -1,5 +1,6 @@
 import type { ExperimentId, ExperimentMetadata, ExperimentModule } from '../types/experiment'
 import { NewtonsRingsLab } from '../../experiments/newtons-rings/NewtonsRingsLab'
+import { OpticalFibreLab } from '../../experiments/optical-fibre/OpticalFibreLab'
 import { PNJunctionLab } from '../../experiments/pn-junction/PNJunctionLab'
 
 export const SYLLABUS_EXPERIMENTS: ExperimentMetadata[] = [
@@ -25,10 +26,10 @@ export const SYLLABUS_EXPERIMENTS: ExperimentMetadata[] = [
     title: 'Optical Fibre Numerical Aperture',
     shortTitle: 'Optical Fibre NA',
     category: 'Optics',
-    status: 'upcoming',
+    status: 'ready',
     durationMinutes: 35,
-    aim: 'Measure the numerical aperture (NA) and acceptance angle of a step-index multimode optical fibre using far-field divergence spot diameter.',
-    keyFormula: 'NA = sin(θₐ) = D / √(D² + 4L²)',
+    aim: 'Measure the numerical aperture (NA) and acceptance angle of a step-index multimode optical fibre using far-field divergence spot diameter and compare with √(n₁² − n₂²).',
+    keyFormula: 'NA = sin θₐ = D / √(D² + 4L²) = √(n₁² − n₂²)',
     primaryUnits: ['mm', '°'],
     apparatus: ['Laser diode source', 'Step-index fibre cable', 'Fibre chuck', 'Circular target screen'],
     syllabusUnit: 'Unit I · Fibre Optics',
@@ -127,6 +128,7 @@ export const SYLLABUS_EXPERIMENTS: ExperimentMetadata[] = [
 
 const MODULE_MAP: Partial<Record<ExperimentId, ExperimentModule['Component']>> = {
   'newtons-rings': NewtonsRingsLab,
+  'optical-fibre-na': OpticalFibreLab,
   'pn-junction-diode': PNJunctionLab,
 }
 

@@ -9,7 +9,7 @@ Every measurement is generated deterministically from grounded physical equation
 | Code | Experiment | Route | Status |
 | :--- | :--- | :--- | :--- |
 | `PHY-101` | **Newton's Rings** (Radius of Curvature of a Plano-Convex Lens) | `#/experiments/newtons-rings` | Live |
-| `PHY-102` | Optical Fibre Numerical Aperture | — | Planned |
+| `PHY-102` | **Optical Fibre Numerical Aperture** | `#/experiments/optical-fibre-na` | Live |
 | `PHY-103` | **PN Junction Diode V-I Characteristics** | `#/experiments/pn-junction-diode` | Live |
 | `PHY-104` | Planck's Constant using Photocell | — | Planned |
 | `PHY-105` | Thermistor Characteristics | — | Planned |

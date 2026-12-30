@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Laboratory surface palette */
+  --color-bench: #f1f4f2;
+  --color-bench-deep: #e6ebe8;
+  --color-panel: #ffffff;
+  --color-panel-subtle: #f7f9f8;
+  --color-rule: #d4dcd8;
+  --color-rule-strong: #b4c0ba;
+
+  /* MANUU Institutional Teal-Slate accent */
+  --color-lab-primary: #0f5c52;
+  --color-lab-primary-hover: #0a463f;
+  --color-lab-primary-soft: #e6f2ef;
+  --color-lab-primary-border: #9fd0c7;
+
+  /* Hardware & Instrument colors */
+  --color-bezel: #1e2830;
+  --color-bezel-edge: #32414d;
+  --color-lcd-bg: #18231c;
+  --color-lcd-text: #d7f29e;
+  --color-lcd-dim: #46614d;
+  --color-lcd-amber-bg: #231e15;
+  --color-lcd-amber: #ffcf70;
+  --color-lead-pos: #c23b2b;
+  --color-lead-neg: #243647;
+  --color-copper: #b87333;
+
+  /* Ink & Typography */
+  --color-ink: #162127;
+  --color-ink-muted: #4b5c63;
+  --color-ink-soft: #6d7f86;
+
+  /* Status tokens */
+  --color-status-ok: #1b7a58;
+  --color-status-warn: #a65c08;
+  --color-status-danger: #b42d2d;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background-color: var(--color-bench);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100svh;
+    background-color: var(--color-bench);
+    background-image: radial-gradient(rgba(15, 92, 82, 0.035) 1px, transparent 0);
+    background-size: 24px 24px;
+  }
+
+  button:not(:disabled),
+  a[href],
+  select:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Precision instrument range slider styling */
+input[type="range"].lab-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    to right,
+    var(--slider-fill, var(--color-lab-primary)) 0%,
+    var(--slider-fill, var(--color-lab-primary)) var(--slider-pct, 0%),
+    #cdd6d2 var(--slider-pct, 0%),
+    #cdd6d2 100%
+  );
+  outline: none;
+}
+
+input[type="range"].lab-slider:focus-visible {
+  box-shadow: 0 0 0 3px rgba(15, 92, 82, 0.25);
+}
+
+input[type="range"].lab-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 2.5px solid var(--slider-fill, var(--color-lab-primary));
+  box-shadow: 0 1px 4px rgba(22, 33, 39, 0.22), inset 0 0 0 2px #f4f7f5;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+input[type="range"].lab-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+  box-shadow: 0 2px 8px rgba(22, 33, 39, 0.28), inset 0 0 0 2px #f4f7f5;
+}
+
+input[type="range"].lab-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 2.5px solid var(--slider-fill, var(--color-lab-primary));
+  box-shadow: 0 1px 4px rgba(22, 33, 39, 0.22);
+  transition: transform 0.12s ease;
+}
+
+/* Realistic subtle brushed instrument chassis surface */
+.chassis-surface {
+  background: linear-gradient(180deg, #27343e 0%, #1d272f 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 2px 6px rgba(16, 24, 30, 0.18);
+}
+
+.lab-lcd {
+  box-shadow:
+    inset 0 2px 6px rgba(0, 0, 0, 0.55),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+/* Gentle animated charge-carrier dashes for live current flow */
+@keyframes current-flow {
+  from {
+    stroke-dashoffset: 28;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-current-flow {
+  animation: current-flow var(--flow-duration, 1.5s) linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-current-flow {
+    animation: none;
+  }
+}

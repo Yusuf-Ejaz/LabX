@@ -1,0 +1,144 @@
+import type { ExperimentId, ExperimentMetadata, ExperimentModule } from '../types/experiment'
+import { NewtonsRingsLab } from '../../experiments/newtons-rings/NewtonsRingsLab'
+import { PNJunctionLab } from '../../experiments/pn-junction/PNJunctionLab'
+
+export const SYLLABUS_EXPERIMENTS: ExperimentMetadata[] = [
+  {
+    id: 'newtons-rings',
+    code: 'PHY-101',
+    number: 1,
+    title: "Newton's Rings",
+    shortTitle: "Newton's Rings",
+    category: 'Optics',
+    status: 'ready',
+    durationMinutes: 45,
+    aim: 'Determine the radius of curvature (R) of a plano-convex lens using Newton’s rings formed in an air film with monochromatic light and a travelling microscope.',
+    keyFormula: 'D²ₙ = 4 n λ R  ⇒  R = slope / (4λ)',
+    primaryUnits: ['mm', 'cm', 'nm'],
+    apparatus: ['Travelling microscope', 'Sodium vapour lamp', 'Plano-convex lens', '45° glass plate'],
+    syllabusUnit: 'Unit I · Wave Optics',
+  },
+  {
+    id: 'optical-fibre-na',
+    code: 'PHY-102',
+    number: 2,
+    title: 'Optical Fibre Numerical Aperture',
+    shortTitle: 'Optical Fibre NA',
+    category: 'Optics',
+    status: 'upcoming',
+    durationMinutes: 35,
+    aim: 'Measure the numerical aperture (NA) and acceptance angle of a step-index multimode optical fibre using far-field divergence spot diameter.',
+    keyFormula: 'NA = sin(θₐ) = D / √(D² + 4L²)',
+    primaryUnits: ['mm', '°'],
+    apparatus: ['Laser diode source', 'Step-index fibre cable', 'Fibre chuck', 'Circular target screen'],
+    syllabusUnit: 'Unit I · Fibre Optics',
+  },
+  {
+    id: 'pn-junction-diode',
+    code: 'PHY-103',
+    number: 3,
+    title: 'PN Junction Diode V-I Characteristics',
+    shortTitle: 'PN Junction Diode',
+    category: 'Semiconductors',
+    status: 'ready',
+    durationMinutes: 50,
+    aim: 'Study forward and reverse bias V-I characteristics of Silicon and Germanium PN junction diodes; determine knee voltage, static/dynamic resistance, and ideality factor.',
+    keyFormula: 'I = Iₛ [exp(Vⱼ / ηVₜ) − 1] + Vⱼ / Rₗₑₐₖ',
+    primaryUnits: ['V', 'mA', 'µA', 'Ω'],
+    apparatus: ['DC power supply', 'Si / Ge diode', 'Series resistor', 'Voltmeter', 'Milliammeter / Microammeter'],
+    syllabusUnit: 'Unit II · Semiconductor Devices',
+  },
+  {
+    id: 'plancks-constant',
+    code: 'PHY-104',
+    number: 4,
+    title: "Planck's Constant using Photocell",
+    shortTitle: "Planck's Constant",
+    category: 'Modern Physics',
+    status: 'upcoming',
+    durationMinutes: 45,
+    aim: 'Determine Planck’s constant (h) and work function by measuring the stopping potential of photoelectrons for different optical wavelengths.',
+    keyFormula: 'eV₀ = hν − φ₀',
+    primaryUnits: ['V', 'nm', 'Hz', 'J·s'],
+    apparatus: ['Vacuum photocell', 'Optical colour filters', 'Mercury lamp', 'High-impedance microvoltmeter'],
+    syllabusUnit: 'Unit III · Quantum Mechanics',
+  },
+  {
+    id: 'thermistor-characteristics',
+    code: 'PHY-105',
+    number: 5,
+    title: 'Thermistor Characteristics',
+    shortTitle: 'Thermistor',
+    category: 'Thermal Physics',
+    status: 'upcoming',
+    durationMinutes: 40,
+    aim: 'Investigate the negative temperature coefficient (NTC) resistance-temperature curve of a thermistor and calculate its material constant (β) and temperature coefficient.',
+    keyFormula: 'R(T) = R₀ exp[β (1/T − 1/T₀)]',
+    primaryUnits: ['Ω', '°C', 'K'],
+    apparatus: ['NTC thermistor probe', 'Water bath heater', 'Digital ohmmeter', 'Thermometer'],
+    syllabusUnit: 'Unit II · Solid-State Sensors',
+  },
+  {
+    id: 'polarimeter-specific-rotation',
+    code: 'PHY-106',
+    number: 6,
+    title: 'Specific Rotation using Polarimeter',
+    shortTitle: 'Polarimeter',
+    category: 'Optics',
+    status: 'upcoming',
+    durationMinutes: 40,
+    aim: 'Determine the specific optical rotation of an optically active sugar solution using a Laurent half-shade polarimeter.',
+    keyFormula: 'S = θ / (l · c)',
+    primaryUnits: ['°', 'dm', 'g/cm³'],
+    apparatus: ['Laurent half-shade polarimeter', 'Sodium lamp', '20 cm glass tube', 'Sucrose solution'],
+    syllabusUnit: 'Unit I · Polarization',
+  },
+  {
+    id: 'semiconductor-energy-gap',
+    code: 'PHY-107',
+    number: 7,
+    title: 'Semiconductor Energy Gap',
+    shortTitle: 'Energy Gap (E₉)',
+    category: 'Semiconductors',
+    status: 'upcoming',
+    durationMinutes: 50,
+    aim: 'Determine the forbidden energy band gap (E₉) of a semiconductor diode by measuring reverse saturation current variation with temperature.',
+    keyFormula: 'ln(Iₛ) = −E₉ / (k₈T) + C',
+    primaryUnits: ['eV', 'µA', 'K'],
+    apparatus: ['Reverse-biased Ge diode', 'Constant-temp oven', 'Microammeter', 'Precision thermometer'],
+    syllabusUnit: 'Unit II · Band Theory',
+  },
+  {
+    id: 'laser-diffraction-grating',
+    code: 'PHY-108',
+    number: 8,
+    title: 'Laser Wavelength using Diffraction Grating',
+    shortTitle: 'Laser Diffraction',
+    category: 'Optics',
+    status: 'upcoming',
+    durationMinutes: 35,
+    aim: 'Calculate the wavelength of a He-Ne or diode laser from diffraction order angles produced by a known transmission grating.',
+    keyFormula: 'nλ = d sin(θₙ)',
+    primaryUnits: ['nm', 'cm', '°'],
+    apparatus: ['Diode laser', 'Transmission grating', 'Optical bench', 'Metric screen'],
+    syllabusUnit: 'Unit IV · Lasers & Diffraction',
+  },
+]
+
+const MODULE_MAP: Partial<Record<ExperimentId, ExperimentModule['Component']>> = {
+  'newtons-rings': NewtonsRingsLab,
+  'pn-junction-diode': PNJunctionLab,
+}
+
+export function getExperimentModule(id: ExperimentId): ExperimentModule | undefined {
+  const metadata = SYLLABUS_EXPERIMENTS.find((exp) => exp.id === id)
+  if (!metadata) return undefined
+  return {
+    metadata,
+    Component: MODULE_MAP[id],
+  }
+}
+
+export function getImplementedCount(): number {
+  return SYLLABUS_EXPERIMENTS.filter((exp) => exp.status === 'ready').length
+}

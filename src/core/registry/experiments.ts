@@ -1,4 +1,5 @@
 import type { ExperimentId, ExperimentMetadata, ExperimentModule } from '../types/experiment'
+import { LaserDiffractionLab } from '../../experiments/laser-diffraction/LaserDiffractionLab'
 import { NewtonsRingsLab } from '../../experiments/newtons-rings/NewtonsRingsLab'
 import { OpticalFibreLab } from '../../experiments/optical-fibre/OpticalFibreLab'
 import { PNJunctionLab } from '../../experiments/pn-junction/PNJunctionLab'
@@ -116,12 +117,12 @@ export const SYLLABUS_EXPERIMENTS: ExperimentMetadata[] = [
     title: 'Laser Wavelength using Diffraction Grating',
     shortTitle: 'Laser Diffraction',
     category: 'Optics',
-    status: 'upcoming',
+    status: 'ready',
     durationMinutes: 35,
-    aim: 'Calculate the wavelength of a He-Ne or diode laser from diffraction order angles produced by a known transmission grating.',
-    keyFormula: 'nλ = d sin(θₙ)',
-    primaryUnits: ['nm', 'cm', '°'],
-    apparatus: ['Diode laser', 'Transmission grating', 'Optical bench', 'Metric screen'],
+    aim: 'Determine the wavelength of a given laser source using a plane transmission diffraction grating (nλ = g sinθ, g = 2.54/N cm) in cm, m, and nm.',
+    keyFormula: 'nλ = g sinθ  ·  λ = (2.54 sinθ) / (nN) cm',
+    primaryUnits: ['nm', 'cm', 'm', '°'],
+    apparatus: ['He-Ne / Diode laser', 'Transmission grating', 'Optical bench', 'White screen & cm scale'],
     syllabusUnit: 'Unit IV · Lasers & Diffraction',
   },
 ]
@@ -130,6 +131,7 @@ const MODULE_MAP: Partial<Record<ExperimentId, ExperimentModule['Component']>> =
   'newtons-rings': NewtonsRingsLab,
   'optical-fibre-na': OpticalFibreLab,
   'pn-junction-diode': PNJunctionLab,
+  'laser-diffraction-grating': LaserDiffractionLab,
 }
 
 export function getExperimentModule(id: ExperimentId): ExperimentModule | undefined {

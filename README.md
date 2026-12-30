@@ -15,7 +15,7 @@ Every measurement is generated deterministically from grounded physical equation
 | `PHY-105` | Thermistor Characteristics | — | Planned |
 | `PHY-106` | Specific Rotation using Polarimeter | — | Planned |
 | `PHY-107` | Semiconductor Energy Gap | — | Planned |
-| `PHY-108` | Laser Wavelength using Diffraction Grating | — | Planned |
+| `PHY-108` | **Laser Wavelength using Diffraction Grating** | `#/experiments/laser-diffraction-grating` | Live |
 
 ## Implemented Experiments
 

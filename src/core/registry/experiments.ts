@@ -2,6 +2,7 @@ import type { ExperimentId, ExperimentMetadata, ExperimentModule } from '../type
 import { LaserDiffractionLab } from '../../experiments/laser-diffraction/LaserDiffractionLab'
 import { NewtonsRingsLab } from '../../experiments/newtons-rings/NewtonsRingsLab'
 import { OpticalFibreLab } from '../../experiments/optical-fibre/OpticalFibreLab'
+import { PlancksConstantLab } from '../../experiments/plancks-constant/PlancksConstantLab'
 import { PNJunctionLab } from '../../experiments/pn-junction/PNJunctionLab'
 
 export const SYLLABUS_EXPERIMENTS: ExperimentMetadata[] = [
@@ -57,12 +58,12 @@ export const SYLLABUS_EXPERIMENTS: ExperimentMetadata[] = [
     title: "Planck's Constant using Photocell",
     shortTitle: "Planck's Constant",
     category: 'Modern Physics',
-    status: 'upcoming',
+    status: 'ready',
     durationMinutes: 45,
-    aim: 'Determine Planck’s constant (h) and work function by measuring the stopping potential of photoelectrons for different optical wavelengths.',
-    keyFormula: 'eV₀ = hν − φ₀',
-    primaryUnits: ['V', 'nm', 'Hz', 'J·s'],
-    apparatus: ['Vacuum photocell', 'Optical colour filters', 'Mercury lamp', 'High-impedance microvoltmeter'],
+    aim: 'Determine Planck’s constant (h) and photocathode work function (φ) by measuring the stopping potential of photoelectrons across Blue, Green, Orange, and Red frequencies.',
+    keyFormula: 'eVs = hν − φ  ⇒  h = e × slope',
+    primaryUnits: ['V', 'Hz', 'J·s', 'eV'],
+    apparatus: ['Vacuum photocell', 'Blue/Green/Orange/Red sources', 'Variable DC supply', 'Voltmeter & microammeter'],
     syllabusUnit: 'Unit III · Quantum Mechanics',
   },
   {
@@ -131,6 +132,7 @@ const MODULE_MAP: Partial<Record<ExperimentId, ExperimentModule['Component']>> =
   'newtons-rings': NewtonsRingsLab,
   'optical-fibre-na': OpticalFibreLab,
   'pn-junction-diode': PNJunctionLab,
+  'plancks-constant': PlancksConstantLab,
   'laser-diffraction-grating': LaserDiffractionLab,
 }
 

@@ -4,6 +4,7 @@ import { NewtonsRingsLab } from '../../experiments/newtons-rings/NewtonsRingsLab
 import { OpticalFibreLab } from '../../experiments/optical-fibre/OpticalFibreLab'
 import { PlancksConstantLab } from '../../experiments/plancks-constant/PlancksConstantLab'
 import { PNJunctionLab } from '../../experiments/pn-junction/PNJunctionLab'
+import { ThermistorLab } from '../../experiments/thermistor/ThermistorLab'
 
 export const SYLLABUS_EXPERIMENTS: ExperimentMetadata[] = [
   {
@@ -73,10 +74,10 @@ export const SYLLABUS_EXPERIMENTS: ExperimentMetadata[] = [
     title: 'Thermistor Characteristics',
     shortTitle: 'Thermistor',
     category: 'Thermal Physics',
-    status: 'upcoming',
+    status: 'ready',
     durationMinutes: 40,
-    aim: 'Investigate the negative temperature coefficient (NTC) resistance-temperature curve of a thermistor and calculate its material constant (β) and temperature coefficient.',
-    keyFormula: 'R(T) = R₀ exp[β (1/T − 1/T₀)]',
+    aim: 'Determine the physical characteristics of an NTC thermistor by studying the variation of resistance with temperature (25–85 °C) and extracting material constant (β) and temperature coefficient (α).',
+    keyFormula: 'R(T) = R₀ exp[β(1/T − 1/T₀)]  ⇒  slope = β',
     primaryUnits: ['Ω', '°C', 'K'],
     apparatus: ['NTC thermistor probe', 'Water bath heater', 'Digital ohmmeter', 'Thermometer'],
     syllabusUnit: 'Unit II · Solid-State Sensors',
@@ -133,6 +134,7 @@ const MODULE_MAP: Partial<Record<ExperimentId, ExperimentModule['Component']>> =
   'optical-fibre-na': OpticalFibreLab,
   'pn-junction-diode': PNJunctionLab,
   'plancks-constant': PlancksConstantLab,
+  'thermistor-characteristics': ThermistorLab,
   'laser-diffraction-grating': LaserDiffractionLab,
 }
 

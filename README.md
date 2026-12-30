@@ -12,7 +12,7 @@ Every measurement is generated deterministically from grounded physical equation
 | `PHY-102` | **Optical Fibre Numerical Aperture** | `#/experiments/optical-fibre-na` | Live |
 | `PHY-103` | **PN Junction Diode V-I Characteristics** | `#/experiments/pn-junction-diode` | Live |
 | `PHY-104` | **Planck's Constant using Photocell** | `#/experiments/plancks-constant` | Live |
-| `PHY-105` | Thermistor Characteristics | — | Planned |
+| `PHY-105` | **Thermistor Characteristics** | `#/experiments/thermistor-characteristics` | Live |
 | `PHY-106` | Specific Rotation using Polarimeter | — | Planned |
 | `PHY-107` | Semiconductor Energy Gap | — | Planned |
 | `PHY-108` | **Laser Wavelength using Diffraction Grating** | `#/experiments/laser-diffraction-grating` | Live |

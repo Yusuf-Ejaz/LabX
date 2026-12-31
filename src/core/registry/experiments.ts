@@ -1,9 +1,11 @@
 import type { ExperimentId, ExperimentMetadata, ExperimentModule } from '../types/experiment'
+import { EnergyGapLab } from '../../experiments/energy-gap/EnergyGapLab'
 import { LaserDiffractionLab } from '../../experiments/laser-diffraction/LaserDiffractionLab'
 import { NewtonsRingsLab } from '../../experiments/newtons-rings/NewtonsRingsLab'
 import { OpticalFibreLab } from '../../experiments/optical-fibre/OpticalFibreLab'
 import { PlancksConstantLab } from '../../experiments/plancks-constant/PlancksConstantLab'
 import { PNJunctionLab } from '../../experiments/pn-junction/PNJunctionLab'
+import { PolarimeterLab } from '../../experiments/polarimeter/PolarimeterLab'
 import { ThermistorLab } from '../../experiments/thermistor/ThermistorLab'
 
 export const SYLLABUS_EXPERIMENTS: ExperimentMetadata[] = [
@@ -89,12 +91,12 @@ export const SYLLABUS_EXPERIMENTS: ExperimentMetadata[] = [
     title: 'Specific Rotation using Polarimeter',
     shortTitle: 'Polarimeter',
     category: 'Optics',
-    status: 'upcoming',
+    status: 'ready',
     durationMinutes: 40,
-    aim: 'Determine the specific optical rotation of an optically active sugar solution using a Laurent half-shade polarimeter.',
-    keyFormula: 'S = θ / (l · c)',
+    aim: 'Determine the specific optical rotation (S) of optically active sugar solutions (Sucrose, D-Glucose, D-Fructose) using a Laurent half-shade polarimeter and sodium D-line source.',
+    keyFormula: 'S = θ / (l · c)  [° · dm⁻¹ · (g/cm³)⁻¹]',
     primaryUnits: ['°', 'dm', 'g/cm³'],
-    apparatus: ['Laurent half-shade polarimeter', 'Sodium lamp', '20 cm glass tube', 'Sucrose solution'],
+    apparatus: ['Laurent half-shade polarimeter', 'Sodium lamp (589.3 nm)', '20 cm glass tube', 'Sugar solutions'],
     syllabusUnit: 'Unit I · Polarization',
   },
   {
@@ -104,12 +106,12 @@ export const SYLLABUS_EXPERIMENTS: ExperimentMetadata[] = [
     title: 'Semiconductor Energy Gap',
     shortTitle: 'Energy Gap (E₉)',
     category: 'Semiconductors',
-    status: 'upcoming',
+    status: 'ready',
     durationMinutes: 50,
-    aim: 'Determine the forbidden energy band gap (E₉) of a semiconductor diode by measuring reverse saturation current variation with temperature.',
-    keyFormula: 'ln(Iₛ) = −E₉ / (k₈T) + C',
-    primaryUnits: ['eV', 'µA', 'K'],
-    apparatus: ['Reverse-biased Ge diode', 'Constant-temp oven', 'Microammeter', 'Precision thermometer'],
+    aim: 'Determine the forbidden energy gap (Eg) of an intrinsic semiconductor sample (Ge / Si) by measuring resistance variation with temperature (30–120 °C) and extracting Eg = 2 kB × slope from ln(R) vs 1/T.',
+    keyFormula: 'R(T) = R₀ exp[Eg / (2 kB T)]  ⇒  Eg = 2 kB × slope',
+    primaryUnits: ['eV', 'J', 'Ω', 'K'],
+    apparatus: ['Intrinsic Ge/Si sample', 'Silicone-oil heating chamber', 'DC supply, voltmeter & milliammeter', 'Thermometer'],
     syllabusUnit: 'Unit II · Band Theory',
   },
   {
@@ -135,6 +137,8 @@ const MODULE_MAP: Partial<Record<ExperimentId, ExperimentModule['Component']>> =
   'pn-junction-diode': PNJunctionLab,
   'plancks-constant': PlancksConstantLab,
   'thermistor-characteristics': ThermistorLab,
+  'polarimeter-specific-rotation': PolarimeterLab,
+  'semiconductor-energy-gap': EnergyGapLab,
   'laser-diffraction-grating': LaserDiffractionLab,
 }
 

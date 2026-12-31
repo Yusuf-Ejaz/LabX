@@ -9,11 +9,11 @@ describe('Thermistor Characteristics Lab — Integration', () => {
     window.location.hash = ''
   })
 
-  it('launches Thermistor lab from dashboard (6 of 8 Live) and sets hash route', async () => {
+  it('launches Thermistor lab from dashboard (8 of 8 Live) and sets hash route', async () => {
     const user = userEvent.setup()
     render(<App />)
 
-    expect(screen.getAllByText(/6 of 8 Live/i).length).toBeGreaterThanOrEqual(1)
+    expect(screen.getAllByText(/8 of 8 Live/i).length).toBeGreaterThanOrEqual(1)
     await user.click(screen.getByRole('button', { name: /Open Thermistor Lab/i }))
 
     expect(window.location.hash).toBe('#/experiments/thermistor-characteristics')

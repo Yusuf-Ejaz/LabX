@@ -43,10 +43,10 @@ export function LabDashboard({ experiments, onSelectExperiment }: LabDashboardPr
         <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
           <div className="max-w-2xl">
             <p className="font-mono text-xs font-semibold uppercase tracking-wider text-lab-primary">
-              B.Tech Computer Science · First Semester Syllabus
+              MANUU Virtual Physics Lab · B.Tech CS · Sem I
             </p>
-            <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-ink sm:text-4xl">
-              Interactive Applied Physics Workbench
+            <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-ink sm:text-5xl">
+              LabX
             </h1>
             <p className="mt-3 text-sm leading-relaxed text-ink-muted sm:text-base">
               Perform syllabus experiments on a calibrated virtual benchtop with real physical
@@ -72,8 +72,10 @@ export function LabDashboard({ experiments, onSelectExperiment }: LabDashboardPr
                   </button>
                 ))}
                 <span className="w-full text-xs text-ink-muted sm:w-auto">
-                  {readyExperiments.length} of {experiments.length} live ·{' '}
-                  {experiments.length - readyExperiments.length} planned
+                  {readyExperiments.length} of {experiments.length} live
+                  {experiments.length - readyExperiments.length > 0
+                    ? ` · ${experiments.length - readyExperiments.length} planned`
+                    : ' · Full syllabus complete'}
                 </span>
               </div>
             )}
